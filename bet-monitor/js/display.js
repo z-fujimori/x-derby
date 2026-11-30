@@ -49,7 +49,7 @@
   function header(st) {
     var h = el('header', 'header phase-' + st.phase);
     var left = el('div', 'h-left');
-    if (st.phase === 'setup') left.appendChild(el('div', 'h-title', '賭けゲーム 点数モニター'));
+    if (st.phase === 'setup') left.appendChild(el('div', 'h-title', 'X-Techダービー'));
     else if (st.phase === 'finished') left.appendChild(el('div', 'h-title', 'FINAL RESULT'));
     else left.appendChild(el('div', 'h-game', 'GAME ' + (st.currentGame + 1) + ' / ' + G));
     h.appendChild(left);

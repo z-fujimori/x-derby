@@ -1,12 +1,13 @@
 * { box-sizing: border-box; }
 
 :root {
-  --bg: #07090e;
-  --col-bg: #131823;
-  --text: #ffffff;
-  --muted: #9aa4b5;
-  --plus: #3dff8a;
-  --minus: #ff4d5e;
+  color-scheme: light;
+  --bg: #eef0f4;
+  --col-bg: #ffffff;
+  --text: #11151c;
+  --muted: #5b6475;
+  --plus: #0a9a48;
+  --minus: #d6213a;
 }
 
 html, body {
@@ -32,45 +33,45 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
   align-items: center;
   gap: 2vw;
   padding: 0 2vw;
-  background: #0f131c;
-  border-bottom: 0.3vh solid #252c3b;
+  background: #ffffff;
+  border-bottom: 0.3vh solid #d3d8e0;
 }
 .h-left { min-width: 24vw; }
 .h-game { font-size: 7vh; font-weight: 900; letter-spacing: 0.03em; white-space: nowrap; }
 .h-title { font-size: 6vh; font-weight: 900; white-space: nowrap; }
 .h-phase {
   font-size: 5.5vh; font-weight: 900; padding: 0.6vh 2vw; border-radius: 1.2vh;
-  background: #263045; white-space: nowrap;
+  background: #dde2ea; white-space: nowrap;
 }
-.header.phase-betting .h-phase { background: #1d4ed8; }
+.header.phase-betting .h-phase { background: #1d4ed8; color: #fff; }
 .header.phase-locked .h-phase {
-  background: #dc2626;
-  box-shadow: 0 0 3vh rgba(255, 60, 60, .8);
+  background: #dc2626; color: #fff;
+  box-shadow: 0 0 3vh rgba(220, 38, 38, .5);
   animation: pulse 1.2s ease-in-out infinite;
 }
-.header.phase-result .h-phase { background: #15803d; }
-.header.phase-finished .h-phase { background: #b45309; }
-@keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 5vh rgba(255, 60, 60, 1); } }
+.header.phase-result .h-phase { background: #15803d; color: #fff; }
+.header.phase-finished .h-phase { background: #b45309; color: #fff; }
+@keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 5vh rgba(220, 38, 38, .8); } }
 
 .h-odds { margin-left: auto; display: flex; gap: 1.2vw; }
 .odds-chip {
   display: flex; align-items: baseline; gap: 0.6vw;
   padding: 0.8vh 1.2vw; border-radius: 1.2vh;
   border: 0.5vh solid var(--cc);
-  background: rgba(255,255,255,.03);
+  background: color-mix(in srgb, var(--cc) 18%, #fff);
   transition: opacity .3s, transform .3s;
 }
-.oc-name { font-size: 5.5vh; font-weight: 900; color: var(--cc); }
+.oc-name { font-size: 5.5vh; font-weight: 900; }
 .oc-odds { font-size: 4.5vh; font-weight: 800; font-variant-numeric: tabular-nums; }
 .odds-chip.win {
   background: var(--cc);
   transform: scale(1.12);
-  box-shadow: 0 0 4vh var(--cc), 0 0 1vh #fff;
+  box-shadow: 0 0 4vh var(--cc);
   animation: glow 1s ease-in-out infinite alternate;
 }
 .odds-chip.win .oc-name, .odds-chip.win .oc-odds { color: #000; }
 .odds-chip.dim { opacity: .2; }
-@keyframes glow { to { box-shadow: 0 0 7vh var(--cc), 0 0 2vh #fff; } }
+@keyframes glow { to { box-shadow: 0 0 7vh var(--cc); } }
 
 /* ---------- プレイヤー列 ---------- */
 .columns {
@@ -89,19 +90,23 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
   background: var(--col-bg);
   border-radius: 1.5vh;
   overflow: hidden;
+  box-shadow: 0 0.3vh 1vh rgba(0, 0, 0, .08);
   transition: background .4s, box-shadow .4s, opacity .4s;
 }
-.band { width: 100%; height: 2vh; background: var(--pc); flex-shrink: 0; }
+.band { width: 100%; height: 2.5vh; background: var(--pc); flex-shrink: 0; }
 .p-name {
   margin-top: 1.5vh;
   font-size: 5vh; font-weight: 800;
   max-width: 94%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  color: var(--pc);
 }
 .p-balance-box {
   width: 100%;
   display: flex; justify-content: center;
   margin-top: 1vh;
+  /* 桁数で文字が縮んでも下の要素が動かないよう高さを固定（19vh × line-height 1.05） */
+  height: 20vh;
+  flex-shrink: 0;
+  align-items: center;
 }
 .p-balance {
   /* 数字の字高 ≒ font-size × 0.72 → 19vh で画面高の約13.7% */
@@ -123,12 +128,12 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
   border-radius: 2vh;
   background: var(--cc);
   color: #000;
-  box-shadow: 0 0 2.5vh color-mix(in srgb, var(--cc) 50%, transparent);
+  box-shadow: 0 0.4vh 1.5vh color-mix(in srgb, var(--cc) 45%, transparent);
 }
 .badge.empty {
   background: transparent;
-  color: #5d6678;
-  border: 0.6vh dashed #4a5263;
+  color: #9aa3b2;
+  border: 0.6vh dashed #b5bcc8;
   box-shadow: none;
 }
 .p-bet {
@@ -150,12 +155,12 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
 .minus { color: var(--minus); }
 .zero { color: var(--muted); }
 
-.col.broke { opacity: .55; }
+.col.broke { opacity: .5; }
 .col.hit {
-  background: color-mix(in srgb, var(--plus) 16%, var(--col-bg));
-  box-shadow: 0 0 0 0.6vh var(--plus) inset, 0 0 4vh rgba(61, 255, 138, .35);
+  background: color-mix(in srgb, var(--plus) 10%, var(--col-bg));
+  box-shadow: 0 0 0 0.6vh var(--plus) inset, 0 0 4vh rgba(10, 154, 72, .3);
 }
-.col.miss { opacity: .7; }
+.col.miss { opacity: .6; }
 
 /* ---------- 最終結果 ---------- */
 .final {
@@ -173,11 +178,12 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
   background: var(--col-bg);
   border-left: 1.5vh solid var(--pc);
   border-radius: 1.5vh;
+  box-shadow: 0 0.3vh 1vh rgba(0, 0, 0, .08);
 }
-.f-row.rank-1 { background: linear-gradient(90deg, #4a3a0a, var(--col-bg)); box-shadow: 0 0 4vh rgba(255, 200, 40, .3); }
+.f-row.rank-1 { background: linear-gradient(90deg, #ffefb8, var(--col-bg)); box-shadow: 0 0 4vh rgba(230, 170, 20, .35); }
 .f-rank { font-size: 10vh; font-weight: 900; }
-.rank-1 .f-rank { color: #ffd34d; }
-.f-name { font-size: 7vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--pc); }
+.rank-1 .f-rank { color: #b07800; }
+.f-name { font-size: 7vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .f-balance-box { display: flex; justify-content: flex-end; overflow: visible; }
 .f-balance { font-size: 14vh; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; transform-origin: right center; }
 .f-delta { font-size: 7vh; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
@@ -186,7 +192,7 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
 .fs-hint {
   position: fixed; right: 2vw; bottom: 2vh;
   padding: 1vh 1.5vw; border-radius: 1vh;
-  background: rgba(255,255,255,.12); color: #ddd;
+  background: rgba(0,0,0,.7); color: #fff;
   font-size: 2.2vh;
   opacity: 0; transition: opacity .4s; pointer-events: none;
 }
