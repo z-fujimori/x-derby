@@ -1,0 +1,193 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #07090e;
+  --col-bg: #131823;
+  --text: #ffffff;
+  --muted: #9aa4b5;
+  --plus: #3dff8a;
+  --minus: #ff4d5e;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  user-select: none;
+  cursor: default;
+}
+body.hide-cursor, body.hide-cursor * { cursor: none !important; }
+
+#app { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+
+/* ---------- ヘッダー（約15%） ---------- */
+.header {
+  height: 15vh;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 0 2vw;
+  background: #0f131c;
+  border-bottom: 0.3vh solid #252c3b;
+}
+.h-left { min-width: 24vw; }
+.h-game { font-size: 7vh; font-weight: 900; letter-spacing: 0.03em; white-space: nowrap; }
+.h-title { font-size: 6vh; font-weight: 900; white-space: nowrap; }
+.h-phase {
+  font-size: 5.5vh; font-weight: 900; padding: 0.6vh 2vw; border-radius: 1.2vh;
+  background: #263045; white-space: nowrap;
+}
+.header.phase-betting .h-phase { background: #1d4ed8; }
+.header.phase-locked .h-phase {
+  background: #dc2626;
+  box-shadow: 0 0 3vh rgba(255, 60, 60, .8);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.header.phase-result .h-phase { background: #15803d; }
+.header.phase-finished .h-phase { background: #b45309; }
+@keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 5vh rgba(255, 60, 60, 1); } }
+
+.h-odds { margin-left: auto; display: flex; gap: 1.2vw; }
+.odds-chip {
+  display: flex; align-items: baseline; gap: 0.6vw;
+  padding: 0.8vh 1.2vw; border-radius: 1.2vh;
+  border: 0.5vh solid var(--cc);
+  background: rgba(255,255,255,.03);
+  transition: opacity .3s, transform .3s;
+}
+.oc-name { font-size: 5.5vh; font-weight: 900; color: var(--cc); }
+.oc-odds { font-size: 4.5vh; font-weight: 800; font-variant-numeric: tabular-nums; }
+.odds-chip.win {
+  background: var(--cc);
+  transform: scale(1.12);
+  box-shadow: 0 0 4vh var(--cc), 0 0 1vh #fff;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+.odds-chip.win .oc-name, .odds-chip.win .oc-odds { color: #000; }
+.odds-chip.dim { opacity: .2; }
+@keyframes glow { to { box-shadow: 0 0 7vh var(--cc), 0 0 2vh #fff; } }
+
+/* ---------- プレイヤー列 ---------- */
+.columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  padding: 1.5vh 1vw;
+  min-height: 0;
+}
+.col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--col-bg);
+  border-radius: 1.5vh;
+  overflow: hidden;
+  transition: background .4s, box-shadow .4s, opacity .4s;
+}
+.band { width: 100%; height: 2vh; background: var(--pc); flex-shrink: 0; }
+.p-name {
+  margin-top: 1.5vh;
+  font-size: 5vh; font-weight: 800;
+  max-width: 94%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--pc);
+}
+.p-balance-box {
+  width: 100%;
+  display: flex; justify-content: center;
+  margin-top: 1vh;
+}
+.p-balance {
+  /* 数字の字高 ≒ font-size × 0.72 → 19vh で画面高の約13.7% */
+  font-size: 19vh;
+  line-height: 1.05;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform-origin: center;
+}
+.p-unit { font-size: 4vh; color: var(--muted); }
+
+.badge {
+  margin-top: 2vh;
+  min-width: 13vh; height: 13vh; padding: 0 2vh;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9vh; font-weight: 900;
+  border-radius: 2vh;
+  background: var(--cc);
+  color: #000;
+  box-shadow: 0 0 2.5vh color-mix(in srgb, var(--cc) 50%, transparent);
+}
+.badge.empty {
+  background: transparent;
+  color: #5d6678;
+  border: 0.6vh dashed #4a5263;
+  box-shadow: none;
+}
+.p-bet {
+  margin-top: 2vh;
+  font-size: 5.5vh; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.p-payout {
+  margin-top: 0.8vh;
+  font-size: 4vh; font-weight: 700; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.p-delta {
+  margin-top: 0.5vh;
+  font-size: 7vh; font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.plus { color: var(--plus); }
+.minus { color: var(--minus); }
+.zero { color: var(--muted); }
+
+.col.broke { opacity: .55; }
+.col.hit {
+  background: color-mix(in srgb, var(--plus) 16%, var(--col-bg));
+  box-shadow: 0 0 0 0.6vh var(--plus) inset, 0 0 4vh rgba(61, 255, 138, .35);
+}
+.col.miss { opacity: .7; }
+
+/* ---------- 最終結果 ---------- */
+.final {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 1.5vh;
+  padding: 2vh 4vw;
+}
+.f-row {
+  display: grid;
+  grid-template-columns: 14vw 1fr 34vw 20vw;
+  align-items: center;
+  height: 17vh;
+  padding: 0 2vw;
+  background: var(--col-bg);
+  border-left: 1.5vh solid var(--pc);
+  border-radius: 1.5vh;
+}
+.f-row.rank-1 { background: linear-gradient(90deg, #4a3a0a, var(--col-bg)); box-shadow: 0 0 4vh rgba(255, 200, 40, .3); }
+.f-rank { font-size: 10vh; font-weight: 900; }
+.rank-1 .f-rank { color: #ffd34d; }
+.f-name { font-size: 7vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--pc); }
+.f-balance-box { display: flex; justify-content: flex-end; overflow: visible; }
+.f-balance { font-size: 14vh; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; transform-origin: right center; }
+.f-delta { font-size: 7vh; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- 全画面ヒント ---------- */
+.fs-hint {
+  position: fixed; right: 2vw; bottom: 2vh;
+  padding: 1vh 1.5vw; border-radius: 1vh;
+  background: rgba(255,255,255,.12); color: #ddd;
+  font-size: 2.2vh;
+  opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+.fs-hint.show { opacity: 1; }

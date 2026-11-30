@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入力画面 — 点数モニター</title>
+  <link rel="stylesheet" href="css/input.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>点数モニター <span class="sub">入力画面</span></h1>
+    <nav class="tabs">
+      <button type="button" class="tab" data-tab="setup">設定</button>
+      <button type="button" class="tab" data-tab="play">進行</button>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" id="btnUndo" class="btn">⟲ 1つ前に戻す</button>
+      <button type="button" id="btnOpenDisplay" class="btn">表示画面を開く</button>
+      <button type="button" id="btnReset" class="btn btn-danger">全リセット</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 設定タブ -->
+    <section id="tab-setup" class="panel" hidden>
+      <p id="setupLockedNote" class="note" hidden>ゲーム進行中のため設定は閲覧のみです（変更するには「全リセット」）。</p>
+      <div class="setup-grid">
+        <fieldset>
+          <legend>プレイヤー</legend>
+          <div id="playerSettings"></div>
+        </fieldset>
+        <fieldset>
+          <legend>共通</legend>
+          <label class="field">初期持ち金 <input type="number" id="initialBalance" min="1" step="1"></label>
+          <label class="field">単位表記 <input type="text" id="unit"></label>
+          <div class="field">選択肢の名前
+            <div id="choiceSettings" class="choice-names"></div>
+          </div>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>オッズ表（倍率）</legend>
+          <table class="odds-table" id="oddsTable"></table>
+        </fieldset>
+      </div>
+      <div id="setupErrors" class="errors"></div>
+      <div class="setup-actions">
+        <button type="button" id="btnStart" class="btn btn-primary btn-lg">この設定でゲーム開始</button>
+        <span class="spacer"></span>
+        <button type="button" id="btnExport" class="btn">設定をJSONで書き出し</button>
+        <label class="btn" id="importLabel">設定JSONを読み込み<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      </div>
+    </section>
+
+    <!-- 進行タブ -->
+    <section id="tab-play" class="panel" hidden>
+      <div class="status-bar">
+        <div class="game-no" id="gameNo"></div>
+        <div class="phase-badge" id="phaseBadge"></div>
+        <div class="odds-list" id="oddsList"></div>
+      </div>
+      <div id="playerRows" class="player-rows"></div>
+      <div class="controls" id="controls"></div>
+    </section>
+  </main>
+
+  <script src="js/state.js"></script>
+  <script src="js/input.js"></script>
+</body>
+</html>
